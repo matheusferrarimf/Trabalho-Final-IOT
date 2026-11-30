@@ -45,17 +45,17 @@ const unsigned long TROCA_PAGINA_MS = 3000UL;   // tempo de cada tela do LCD
 
 // ---------- Rede (preencher com os dados reais) ----------
 <<<<<<<< HEAD:Checkpoint 1 Copy/sketch_mega_mqtt_at/sketch_mega_mqtt_at.ino
-const char WIFI_SSID[] = "Piso Inferior";
-const char WIFI_SENHA[] = "12345678";
+const char WIFI_SSID[] = "Wifi Segura";
+const char WIFI_SENHA[] = "unidavi2023";
 const char MQTT_HOST[] = "test.mosquitto.org"; // EXEMPLO: IP do PC com o broker, NAO do Mega
 const uint16_t MQTT_PORTA = 1883;
 const char MQTT_USUARIO[] = "";           // vazio caso sem autenticacao
 const char MQTT_SENHA[] = "";
 // Padrao CP2: unidavi/iot/t27/{matriculas}/{especie}/{sensor|atuador|status}/....
 ========
-const char WIFI_SSID[] = "SUA_REDE_WIFI";   // nao versionar o valor real
-const char WIFI_SENHA[] = "SUA_SENHA_WIFI"; // nao versionar o valor real
-const char MQTT_HOST[] = "10.5.62.208"; // IP Wi-Fi do PC com Mosquitto no Docker; atualizar se mudar.
+const char WIFI_SSID[] = "Wifi Segura";   // nao versionar o valor real
+const char WIFI_SENHA[] = "unidavi2023"; // nao versionar o valor real
+const char MQTT_HOST[] = "10.7.7.16"; // IP Wi-Fi do PC com Mosquitto no Docker; atualizar se mudar.
 const uint16_t MQTT_PORTA = 1883;
 const char MQTT_USUARIO[] = "";           // vazio caso sem autenticacao
 const char MQTT_SENHA[] = "";
