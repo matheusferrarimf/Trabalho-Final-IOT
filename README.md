@@ -1,167 +1,164 @@
-# 🌲 Monitoramento IoT da Araucária
+# 🌲 Monitoramento IoT da Araucária e da Grandiúva
 
-Sistema embarcado com **ESP32** para monitorar e controlar automaticamente as condições de cultivo da **Araucária / Pinheiro-brasileiro** (*Araucaria angustifolia*). O sistema lê a temperatura do ar e a umidade do solo e aciona, por meio de módulos relé, o **aquecimento** e a **irrigação** sempre que os valores saem da faixa adequada para a espécie.
+Projeto Final da disciplina de **Internet das Coisas (UNIDAVI)**, turma `t27`, dupla `1025897_36728`.
 
-Projeto Final da disciplina de **Internet das Coisas — UNIDAVI**.
+Sistema embarcado com **Arduino Mega 2560 WiFi R3 + ESP8266 (firmware AT)** que monitora o cenário de duas espécies nativas do Alto Vale do Itajaí, aplica as regras de controle na própria placa e envia os dados por **MQTT** para o **Node-RED** e para o painel da turma no **HiveMQ Cloud**.
 
-[![Simular no Wokwi](https://img.shields.io/badge/Simular%20no-Wokwi-2ea44f?logo=wokwi)](https://wokwi.com/projects/477988258882690049)
-![ESP32](https://img.shields.io/badge/ESP32-DevKit%20C%20v4-E7352C?logo=espressif&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?logo=arduino&logoColor=white)
+| Espécie | Sensores | Regras |
+|---|---|---|
+| **Araucária / Pinheiro-brasileiro** (*Araucaria angustifolia*) | Temperatura (DHT22) e umidade do solo | Aquecimento se T < 10 °C; irrigação se umidade < 35 % |
+| **Grandiúva** (*Trema micrantha*) | Luminosidade (LDR) e umidade do solo | Irrigação se umidade < 30 %; sombreamento leve se luminosidade > 90 % |
+
+As regras são independentes. Valores iguais ao limiar mantêm a saída desligada. Os atuadores são representados por **LEDs**.
+
+![Arduino](https://img.shields.io/badge/Arduino-Mega%202560-00979D?logo=arduino&logoColor=white)
+![MQTT](https://img.shields.io/badge/MQTT-Mosquitto%20%2B%20HiveMQ-660066?logo=mqtt&logoColor=white)
+![Node-RED](https://img.shields.io/badge/Node--RED-dashboard-8F0000?logo=nodered&logoColor=white)
 
 ---
 
 ## 📑 Sumário
 
-- [Visão geral](#-visão-geral)
-- [Regras de controle](#-regras-de-controle)
-- [Hardware](#-hardware)
-- [Ligações](#-ligações)
-- [Como simular](#-como-simular)
-- [Configuração](#️-configuração)
-- [Comandos de teste pelo Monitor Serial](#-comandos-de-teste-pelo-monitor-serial)
+- [Arquitetura](#-arquitetura)
+- [Hardware e ligações](#-hardware-e-ligações)
+- [Tópicos MQTT](#-tópicos-mqtt)
+- [Segurança](#-segurança)
+- [Como executar](#️-como-executar)
+- [Comandos pelo Monitor Serial](#-comandos-pelo-monitor-serial)
 - [Estrutura do repositório](#-estrutura-do-repositório)
-- [Roadmap](#️-roadmap)
+- [Checkpoints](#️-checkpoints)
 - [Autores](#-autores)
 
 ---
 
-## 🔎 Visão geral
+## 🧭 Arquitetura
 
-A cada **2 segundos** o ESP32:
+```text
+DHT22 (D28) ──┐
+Solo  (A15) ──┼─> Arduino Mega ──(Serial3, AT)──> ESP8266 ── Wi-Fi ──> Mosquitto local (Docker, 1883)
+LDR   (A14) ──┘     │                                                         │
+                    ├─ regras de controle e LEDs (D22, D24, D26)              ▼
+                    └─ LCD 16x2                                     Node-RED (Docker)
+                                                                     ├─ ponte: filtra e ajusta tópicos
+                                                                     │     └─ TLS 8883 ─> HiveMQ Cloud ─> painel da turma
+                                                                     └─ painel local + API HTTP
+```
 
-1. lê a temperatura no **DHT22** e a umidade do solo na entrada analógica;
-2. aplica as regras de controle;
-3. liga ou desliga os relés de aquecimento e irrigação;
-4. imprime o estado do sistema no Monitor Serial.
+- O Mega lê os sensores a cada **2 s**, aplica as regras e aciona os LEDs. A decisão é **local**: sem rede, o controle e o LCD continuam funcionando.
+- A publicação MQTT ocorre a cada **10 s**, logo após uma troca de espécie e após reconexão.
+- **Kit compartilhado:** há um único conjunto de sensores. Três cliques no botão **D30** (em até 2 s) alternam a espécie monitorada. A espécie não selecionada fica marcada como offline/inativa com as últimas leituras; não há medição simultânea das duas plantas.
 
-A temporização é feita com `millis()`, sem `delay()`, então o loop nunca fica bloqueado e o sistema continua respondendo a comandos pela serial a qualquer momento.
+## 🔧 Hardware e ligações
 
-## 📏 Regras de controle
-
-| Condição | Ação | Saída |
-|---|---|---|
-| Temperatura **< 10 °C** | Liga o aquecimento | Relé no **GPIO 18** |
-| Umidade do solo **< 35 %** | Liga a irrigação | Relé no **GPIO 19** |
-
-- As duas regras são **independentes**.
-- Valores **iguais** ao limiar mantêm a saída **desligada**.
-- **Falha segura:** se a leitura do DHT22 falhar, o aquecimento é desligado.
-- Os relés iniciam desligados assim que o ESP32 liga.
-
-> ⚠️ O ESP32 aciona apenas a bobina do relé. A carga (bomba/válvula e aquecedor) deve ficar no contato **COM/NO** do relé, alimentada por uma **fonte própria**.
-
-## 🔧 Hardware
-
-| Componente | Função |
+| Componente | Pino no Mega |
 |---|---|
-| ESP32 DevKit C v4 | Microcontrolador |
-| DHT22 | Sensor de temperatura |
-| Sensor capacitivo de umidade do solo | Leitura da umidade (simulado por um **potenciômetro** no Wokwi) |
-| 2 × Módulo relé | Acionamento do aquecimento e da irrigação |
+| DHT22 (temperatura) | D28 |
+| Sensor capacitivo de umidade do solo | A15 |
+| LDR (luminosidade) | A14 |
+| Botão de seleção da espécie (para o GND) | D30 |
+| LED aquecimento | D22 |
+| LED irrigação (usado pela espécie selecionada) | D24 |
+| LED sombreamento | D26 |
+| LCD 16x2 (4 bits): RS, E, D4, D5, D6, D7 | D32, D34, D36, D38, D40, D42 |
+| ESP8266 (firmware AT) | Serial3 |
 
-## 🔌 Ligações
+O LCD alterna as páginas de leituras, atuadores e rede, mostrando a espécie selecionada.
 
-| Componente | Pino do componente | ESP32 |
-|---|---|---|
-| DHT22 | VCC | 3V3 |
-| DHT22 | GND | GND |
-| DHT22 | SDA (dados) | **GPIO 4** |
-| Sensor de solo / potenciômetro | VCC | 3V3 |
-| Sensor de solo / potenciômetro | GND | GND |
-| Sensor de solo / potenciômetro | SIG | **GPIO 34** |
-| Relé de aquecimento | IN | **GPIO 18** |
-| Relé de irrigação | IN | **GPIO 19** |
-| Relés | VCC / GND | 5V / GND |
+## 📡 Tópicos MQTT
 
-O sensor de solo usa o **GPIO 34**, que pertence ao **ADC1** e continua funcionando com o Wi-Fi ligado, o que será necessário a partir do Checkpoint 2.
+Prefixo: `unidavi/iot/t27/1025897_36728`. `{especie}` é `araucaria` ou `grandiuva`.
 
-## ▶️ Como simular
+| Tópico | Payload | Retido | QoS |
+|---|---|---|---|
+| `/{especie}/sensor/temperatura` | `{"valor":24.8,"unidade":"C"}` | Não | 0 |
+| `/{especie}/sensor/umidade-solo` | `{"valor":32.5,"unidade":"%"}` | Não | 0 |
+| `/{especie}/sensor/luminosidade` | `{"valor":96.0,"unidade":"%"}` | Não | 0 |
+| `/{especie}/atuador/aquecedor`, `irrigacao`, `sombreamento` | `{"estado":"ligado"}` ou `{"estado":"desligado"}` | Sim | 0 |
+| `/{especie}/status` | `online` / `offline` (texto) | Sim | 0; última vontade com QoS 1 |
 
-**Online (mais rápido):** abra o projeto direto no Wokwi e clique em ▶️:
-👉 https://wokwi.com/projects/477988258882690049
+Sensor inválido ou sem calibração envia `"valor": null`. Na ponte para o HiveMQ, `aquecedor` é renomeado para `aquecimento` (padrão do painel da turma) e só são repassadas as variáveis de cada espécie.
 
-**A partir deste repositório:**
+## 🔒 Segurança
 
-1. Acesse [wokwi.com](https://wokwi.com) e crie um novo projeto **ESP32 (Arduino)**.
-2. Substitua o conteúdo de `sketch.ino` e `diagram.json` pelos arquivos deste repositório.
-3. Adicione a biblioteca **DHT sensor library** (já listada em `libraries.txt`).
-4. Inicie a simulação.
-5. Para testar as regras, clique no DHT22 para alterar a temperatura e gire o potenciômetro para alterar a umidade do solo.
+- **Node-RED → HiveMQ Cloud:** MQTT sobre **TLS (porta 8883)**, com verificação do certificado do servidor (CA ISRG Root X1 e SNI) e **autenticação por usuário e senha**. As credenciais ficam apenas no Node-RED e não são exportadas no JSON do fluxo.
+- **Filtro na ponte:** só passam tópicos do prefixo da dupla, variáveis previstas para cada espécie e payloads JSON válidos.
+- **Credenciais locais:** Wi-Fi e senhas não são versionadas (`segredos.local.h` e `*.local.h` estão no `.gitignore`; o sketch traz apenas placeholders).
+- **Limitação:** o trecho placa → Mosquitto local usa MQTT sem TLS e sem autenticação, restrito à rede do laboratório, porque o ESP8266 em firmware AT não oferece TLS de forma prática.
 
-**No hardware real (Arduino IDE):**
+## ▶️ Como executar
 
-1. Instale o suporte às placas ESP32 e a biblioteca **DHT sensor library** (Adafruit).
-2. Ajuste as constantes da seção [Configuração](#️-configuração).
-3. Selecione a placa *ESP32 Dev Module*, compile e grave.
-4. Abra o Monitor Serial em **115200 baud**.
+### 1. Broker e Node-RED
 
-## ⚙️ Configuração
-
-As principais opções ficam no início do `sketch.ino`:
-
-```cpp
-#define MODO_WOKWI 1           // 1 = Wokwi (potenciômetro) | 0 = sensor capacitivo real
-#define RELE_ATIVO_EM_BAIXO 0  // 0 = relé liga com HIGH (Wokwi) | 1 = liga com LOW (maioria dos módulos reais)
-
-const float LIMIAR_TEMPERATURA = 10.0;          // °C
-const float LIMIAR_UMIDADE     = 35.0;          // %
-const unsigned long INTERVALO_LEITURA_MS = 2000;
+```bash
+cd cp2-broker
+docker compose up -d
 ```
 
-### Calibração do sensor de solo (hardware real)
+Sobe o **Mosquitto** (porta 1883) e o **Node-RED** (http://localhost:1880).
 
-O sensor capacitivo retorna valor **alto no seco** e **baixo no molhado**. Antes de usar com `MODO_WOKWI 0`:
+### 2. Fluxos do Node-RED
 
-1. Deixe o sensor no ar e anote o valor `ADC` mostrado no Monitor Serial → `ADC_SECO`.
-2. Mergulhe o sensor em água e anote o valor → `ADC_MOLHADO`.
-3. Atualize as constantes:
+No Node-RED, instale `node-red-dashboard` (Manage palette) e importe os fluxos de `Dashboard_NodeRED/` (veja o [LEIA-ME](Dashboard_NodeRED/LEIA-ME.md)):
 
-```cpp
-const int ADC_SECO    = 3200;  // sensor no ar
-const int ADC_MOLHADO = 1300;  // sensor mergulhado em água
+- `node_red_ponte_hivemq.json`: ponte Mosquitto local → HiveMQ Cloud. Após importar, preencha **usuário e senha** no nó do broker HiveMQ.
+- `node_red_checkpoint2.json`: painel local por espécie (http://localhost:1880/ui/) e API HTTP.
+
+### 3. Firmware
+
+1. Na raiz, execute `node scripts/preparar-sketch-cp2.cjs`. Ele copia o firmware para `.cp2-local/`, pois a IDE Arduino compila todos os `.ino` da mesma pasta.
+2. Abra o arquivo indicado na IDE Arduino e preencha `WIFI_SSID`, `WIFI_SENHA` e `MQTT_HOST` (IPv4 do PC que roda o Mosquitto). **Não faça commit desses valores.**
+3. Instale as bibliotecas **DHT sensor library**, **WiFiEspAT** e **PubSubClient**.
+4. Selecione *Arduino Mega 2560*, compile e grave. Não é necessário regravar o ESP8266.
+5. Abra o Monitor Serial em **115200 baud** ("Nova linha") e calibre os sensores (abaixo).
+
+### 4. Testes do fluxo (sem a placa)
+
+```bash
+node scripts/testar-cp2.cjs
 ```
 
-## 🧪 Comandos de teste pelo Monitor Serial
+Valida o contrato MQTT, a separação por espécie, retidos, LWT e a API do fluxo local.
 
-Para validar os casos-limite sem depender dos sensores, é possível forçar valores pela serial:
+## 🧪 Comandos pelo Monitor Serial
 
 | Comando | Efeito |
 |---|---|
-| `T=<valor>` | Força a temperatura (ex.: `T=10`) |
-| `U=<valor>` | Força a umidade do solo (ex.: `U=35`) |
-| `AUTO` | Volta a usar as leituras reais dos sensores |
-
-Exemplo de saída:
-
-```
-=== Araucaria — acionamento com reles (Checkpoint 1) ===
-Limiares: T < 10.0 °C -> aquecimento | Solo < 35.0 % -> irrigacao
-Comandos de teste: T=10 | U=35 | AUTO
-T= 15.0 °C | Solo= 50.0 % (ADC 2048) | Aquecimento=OFF | Irrigacao=OFF
-> comando aceito: T=9.5
-T=  9.5 °C | Solo= 50.0 % (ADC 2048) | Aquecimento=ON  | Irrigacao=OFF  [TESTE: valor forcado]
-```
+| `SECO` / `MOLHADO` | Calibra o sensor de solo (salvo na EEPROM) |
+| `ESCURO` / `CLARO` | Calibra o LDR (salvo na EEPROM) |
+| `LIMPAR` | Apaga a calibração salva |
+| `T=9`, `U=20`, `L=95` | Força temperatura, umidade e luminosidade para teste |
+| `PLANTA` | Alterna a espécie (mesmo efeito do triplo clique) |
+| `AUTO` | Volta às leituras reais dos sensores |
 
 ## 📁 Estrutura do repositório
 
 ```
 .
-└── Checkpoint 1 Copy/
-    ├── sketch.ino          # Código do ESP32
-    ├── diagram.json        # Circuito do Wokwi
-    ├── libraries.txt       # Bibliotecas usadas na simulação
-    └── wokwi-project.txt   # Link do projeto no Wokwi
+├── Checkpoint 1 Copy/
+│   ├── sketch_mega_mqtt_at.ino   # Firmware final (Mega + ESP8266, MQTT, LCD)
+│   ├── diagram.json              # Circuito da simulação inicial do CP1 (ESP32 no Wokwi)
+│   ├── libraries.txt             # Bibliotecas da simulação
+│   └── wokwi-project.txt         # Link do projeto no Wokwi
+├── cp2-broker/
+│   ├── docker-compose.yaml       # Mosquitto + Node-RED
+│   ├── mosquitto/config/         # Configuração do Mosquitto local
+│   ├── nodered/                  # Código das funções do Node-RED (normalizador e ponte)
+│   └── CHECKPOINT_2.md           # Guia de execução e validação
+├── Dashboard_NodeRED/            # Fluxos importáveis do Node-RED
+├── scripts/                      # Geração dos fluxos, preparação do sketch e testes
+├── Evidencias/                   # Capturas e vídeo do painel da turma
+└── Documentacao_IoT_Araucaria_Grandiuva_Arduino_meu.docx   # Documentação do projeto (CP1 a CP3)
 ```
 
-## 🗺️ Roadmap
+## 🗺️ Checkpoints
 
-- [x] **Checkpoint 1** — leitura dos sensores e acionamento com módulos relé
-- [ ] **Checkpoint 2** — conectividade Wi-Fi e envio dos dados via MQTT
-- [ ] **Checkpoint 3** — painel de monitoramento com Node-RED
+- [x] **Checkpoint 1:** leitura dos sensores, regras de controle e acionamento dos LEDs
+- [x] **Checkpoint 2:** Wi-Fi, MQTT com tópicos por espécie, retidos, LWT e dashboard inicial no Node-RED
+- [x] **Checkpoint 3:** ponte com TLS e autenticação para o HiveMQ Cloud e painel final da turma
 
 ## 👥 Autores
 
 - **Sofya Bruzadelli Borges Seidler de Andrade**
 - **Matheus Ferrari dos Santos**
 
-UNIDAVI — Internet das Coisas
+UNIDAVI, Internet das Coisas

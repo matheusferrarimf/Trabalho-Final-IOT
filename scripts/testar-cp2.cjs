@@ -1,0 +1,60 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const raiz = path.resolve(__dirname, '..');
+const fluxo = JSON.parse(fs.readFileSync(path.join(raiz, 'Dashboard_NodeRED/node_red_checkpoint2.json')));
+const ids = new Set(fluxo.map(n => n.id));
+assert.equal(ids.size, fluxo.length, 'IDs devem ser unicos');
+for (const n of fluxo) {
+    for (const saida of n.wires || []) for (const id of saida) assert(ids.has(id), 'Destino ausente: '+id);
+    if (n.type === 'function') new vm.Script('(function(msg){'+n.func+'})');
+}
+const memoria = new Map();
+const flow = {get: chave => memoria.get(chave), set: (chave, valor) => memoria.set(chave, valor)};
+const avisos = [];
+const normalizador = fluxo.find(n => n.name === 'CP2 - validar e separar especies');
+const processar = new Function('msg','flow','node','Buffer',normalizador.func);
+const enviar = (especie, sufixo, payload, retain=false) => processar({
+    topic:'unidavi/iot/t27/1025897_36728/'+especie+'/'+sufixo,
+    payload: typeof payload === 'object' ? JSON.stringify(payload) : payload, retain
+}, flow, {warn: aviso => avisos.push(aviso)}, Buffer);
+enviar('araucaria','status','online',true);
+assert.equal(flow.get('plantasAtual'), undefined, 'Status retido nao inventa leitura');
+enviar('araucaria','atuador/irrigacao',{estado:'ligado'},true);
+assert.equal(flow.get('plantasPorEspecie').araucaria.recebidoEm,null);
+enviar('araucaria','sensor/temperatura',{valor:9,unidade:'C'});
+enviar('araucaria','sensor/umidade-solo',{valor:25,unidade:'%'});
+enviar('araucaria','sensor/luminosidade',{valor:null,unidade:'%'});
+assert.equal(flow.get('plantasAtual').bomba,true);
+assert.equal(flow.get('plantasHistorico').length,1);
+enviar('araucaria','status','offline');
+assert.equal(flow.get('plantasAtual').mqttOnline,false);
+enviar('grandiuva','status','online');
+enviar('grandiuva','sensor/temperatura',{valor:24,unidade:'C'});
+enviar('grandiuva','sensor/umidade-solo',{valor:null,unidade:'%'});
+enviar('grandiuva','sensor/luminosidade',{valor:96,unidade:'%'});
+const g=flow.get('plantasAtual');
+assert.equal(g.planta,'Grandiuva');
+assert.equal(g.soloValido,false);
+assert.equal(g.luminosidade,96);
+assert.equal(g.bomba,null,'Nao herdar atuador da outra especie');
+assert.equal(flow.get('plantasPorEspecie').araucaria.temperatura,9);
+assert.equal(flow.get('plantasHistorico').length,2);
+enviar('araucaria','status','offline',true);
+assert.equal(flow.get('plantasAtual').planta,'Grandiuva','Retido de outra especie nao muda ultima leitura');
+const instante=g.recebidoEm;
+enviar('grandiuva','atuador/sombreamento',{estado:'ligado'},true);
+assert.equal(flow.get('plantasAtual').recebidoEm,instante,'Atuadores nao rejuvenescem sensores');
+assert.equal(enviar('grandiuva','sensor/umidade-solo',{valor:'20',unidade:'%'}),null);
+assert.equal(enviar('grandiuva','sensor/temperatura',{valor:24,unidade:'F'}),null);
+assert.equal(enviar('grandiuva','sensor/temperatura','{quebrado'),null);
+assert.equal(enviar('outra','status','online'),null);
+const api = new Function('msg','flow',fluxo.find(n=>n.name==='API - leitura mais recente').func);
+assert.equal(api({},flow).payload.online,true);
+enviar('grandiuva','status','offline');
+assert.equal(api({},flow).payload.online,false,'LWT deve colocar API offline imediatamente');
+const router = new Function('msg',fluxo.find(n=>n.id==='cp2-router-especies').func);
+assert.equal(router({payload:{atual:g}})[0],null);
+assert.equal(router({payload:{atual:g}})[1].payload.atual.planta,'Grandiuva');
+console.log('CP2: contrato MQTT, separacao de especies, retidos, LWT, API e estrutura do fluxo validados.');

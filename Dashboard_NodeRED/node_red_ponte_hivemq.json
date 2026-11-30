@@ -1,0 +1,152 @@
+[
+  {
+    "id": "b0e1a5e7a0000001",
+    "type": "tab",
+    "label": "Ponte HiveMQ - 1025897_36728",
+    "disabled": false,
+    "info": "A placa publica no Mosquitto local (sem TLS). Este fluxo repassa ao HiveMQ Cloud do professor (TLS 8883), ajustando os tópicos ao padrão do painel. Preencher usuário e senha no nó do broker."
+  },
+  {
+    "id": "b0e1a5e7a0000002",
+    "type": "mqtt in",
+    "z": "b0e1a5e7a0000001",
+    "name": "Placa -> Mosquitto local",
+    "topic": "unidavi/iot/t27/1025897_36728/#",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "b0e1a5e7a00000b1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "b0e1a5e7a0000003",
+        "b0e1a5e7a0000005"
+      ]
+    ]
+  },
+  {
+    "id": "b0e1a5e7a0000003",
+    "type": "function",
+    "z": "b0e1a5e7a0000001",
+    "name": "Ajustar ao padrão do painel",
+    "func": "// Ponte: Mosquitto local (placa, sem TLS) -> HiveMQ Cloud do professor (TLS 8883).\n// A placa continua com o firmware atual; aqui o tópico é ajustado ao padrão do painel.\nconst PREFIXO = 'unidavi/iot/t27/1025897_36728';\n\n// O que o painel do professor espera de cada espécie.\nconst PADRAO = {\n    araucaria: { sensor: ['temperatura', 'umidade-solo'], atuador: ['aquecimento', 'irrigacao'] },\n    grandiuva: { sensor: ['luminosidade', 'umidade-solo'], atuador: ['irrigacao', 'sombreamento'] }\n};\n// Nome publicado pelo firmware -> nome esperado pelo painel.\nconst RENOMEAR = { aquecedor: 'aquecimento' };\n\nconst topico = String(msg.topic || '');\nif (!topico.startsWith(PREFIXO + '/')) return null;\nconst partes = topico.slice(PREFIXO.length + 1).split('/');   // especie / categoria [/ nome]\nconst especie = partes[0], categoria = partes[1];\nconst padrao = PADRAO[especie];\nif (!padrao) return null;\n\nconst texto = Buffer.isBuffer(msg.payload) ? msg.payload.toString('utf8') : String(msg.payload);\n\nif (categoria === 'status' && partes.length === 2) {\n    // Payload vazio retido = limpeza do tópico; também é repassado.\n    if (texto !== 'online' && texto !== 'offline' && texto !== '') return null;\n    return { topic: `${PREFIXO}/${especie}/status`, payload: texto, retain: true, qos: 1 };\n}\n\nif ((categoria === 'sensor' || categoria === 'atuador') && partes.length === 3) {\n    const nome = RENOMEAR[partes[2]] || partes[2];\n    if (!padrao[categoria].includes(nome)) return null;      // ex.: temperatura da Grandiúva\n    if (texto !== '') {\n        try { JSON.parse(texto); } catch (e) { node.warn('JSON inválido em ' + topico); return null; }\n    }\n    return {\n        topic: `${PREFIXO}/${especie}/${categoria}/${nome}`,\n        payload: texto,\n        retain: categoria === 'atuador',                      // atuador retido, sensor não (igual ao CP2)\n        qos: categoria === 'atuador' ? 1 : 0\n    };\n}\n\nreturn null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "b0e1a5e7a0000004",
+        "b0e1a5e7a0000006"
+      ]
+    ]
+  },
+  {
+    "id": "b0e1a5e7a0000004",
+    "type": "mqtt out",
+    "z": "b0e1a5e7a0000001",
+    "name": "HiveMQ do professor",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "b0e1a5e7a00000b2",
+    "x": 690,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "b0e1a5e7a0000005",
+    "type": "debug",
+    "z": "b0e1a5e7a0000001",
+    "name": "Recebido da placa",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 430,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "b0e1a5e7a0000006",
+    "type": "debug",
+    "z": "b0e1a5e7a0000001",
+    "name": "Enviado ao HiveMQ",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "topic",
+    "targetType": "msg",
+    "statusVal": "topic",
+    "statusType": "msg",
+    "x": 690,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "b0e1a5e7a00000b1",
+    "type": "mqtt-broker",
+    "name": "Mosquitto local (placa)",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "t27-1025897_36728-ponte-local",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  },
+  {
+    "id": "b0e1a5e7a00000b2",
+    "type": "mqtt-broker",
+    "name": "HiveMQ do professor (TLS)",
+    "broker": "a8bb7dc1940348a7939da47ef2447f98.s1.eu.hivemq.cloud",
+    "port": "8883",
+    "tls": "b0e1a5e7a00000b3",
+    "clientid": "t27-1025897_36728-ponte-nodered",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  },
+  {
+    "id": "b0e1a5e7a00000b3",
+    "type": "tls-config",
+    "name": "HiveMQ - ISRG Root X1 (CA pública)",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "a8bb7dc1940348a7939da47ef2447f98.s1.eu.hivemq.cloud",
+    "verifyservercert": true
+  }
+]
