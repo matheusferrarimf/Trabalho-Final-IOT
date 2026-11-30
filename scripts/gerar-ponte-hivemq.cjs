@@ -60,6 +60,6 @@ const fluxo = [
     }
 ];
 
-const saida = path.join(raiz, 'UNIDAVI_IoT_API_Dashboard_NodeRED', 'node_red_ponte_hivemq.json');
+const saida = path.join(raiz, 'Dashboard_NodeRED', 'node_red_ponte_hivemq.json');
 fs.writeFileSync(saida, JSON.stringify(fluxo, null, 2) + '\n');
 console.log('Gerado:', path.relative(raiz, saida));

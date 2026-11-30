@@ -1,1 +1,5 @@
 .cp2-local/
+
+# Credenciais locais (Wi-Fi, MQTT): nunca versionar
+segredos.local.h
+*.local.h

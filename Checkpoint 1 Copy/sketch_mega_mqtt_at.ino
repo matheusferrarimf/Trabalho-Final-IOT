@@ -44,8 +44,8 @@ const unsigned long RETENTATIVA_REDE_MS = 15000UL, RETENTATIVA_MQTT_MS = 5000UL;
 const unsigned long TROCA_PAGINA_MS = 3000UL;   // tempo de cada tela do LCD
 
 // ---------- Rede (preencher com os dados reais) ----------
-const char WIFI_SSID[] = "Unidavi Segura";
-const char WIFI_SENHA[] = "unidavi2023";
+const char WIFI_SSID[] = "SUA_REDE_WIFI";   // nao versionar o valor real
+const char WIFI_SENHA[] = "SUA_SENHA_WIFI"; // nao versionar o valor real
 const char MQTT_HOST[] = "10.5.62.208"; // IP Wi-Fi do PC com Mosquitto no Docker; atualizar se mudar.
 const uint16_t MQTT_PORTA = 1883;
 const char MQTT_USUARIO[] = "";           // vazio caso sem autenticacao

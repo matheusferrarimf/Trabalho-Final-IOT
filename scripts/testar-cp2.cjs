@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const raiz = path.resolve(__dirname, '..');
-const fluxo = JSON.parse(fs.readFileSync(path.join(raiz, 'UNIDAVI_IoT_API_Dashboard_NodeRED/node_red_checkpoint2.json')));
+const fluxo = JSON.parse(fs.readFileSync(path.join(raiz, 'Dashboard_NodeRED/node_red_checkpoint2.json')));
 const ids = new Set(fluxo.map(n => n.id));
 assert.equal(ids.size, fluxo.length, 'IDs devem ser unicos');
 for (const n of fluxo) {

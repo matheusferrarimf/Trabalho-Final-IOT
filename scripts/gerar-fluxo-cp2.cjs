@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const raiz = path.resolve(__dirname, '..');
-const pasta = path.join(raiz, 'UNIDAVI_IoT_API_Dashboard_NodeRED');
+const pasta = path.join(raiz, 'Dashboard_NodeRED');
 let fluxo = JSON.parse(fs.readFileSync(path.join(pasta, 'node_red_plantas_sem_alterar_ino.json'), 'utf8'));
 fluxo = fluxo.filter(n => !['7f2026000000000c', '7f2026000000000d'].includes(n.id));
 const porId = id => fluxo.find(n => n.id === id);
