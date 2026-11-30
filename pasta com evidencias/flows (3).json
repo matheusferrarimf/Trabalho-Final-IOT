@@ -1,0 +1,1209 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "f54d11252d0bbdc8",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/CHAL_CHAL/sensor/luminosidade",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 510,
+        "y": 300,
+        "wires": [
+            [
+                "d931c4c587f08d28"
+            ]
+        ]
+    },
+    {
+        "id": "d931c4c587f08d28",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 850,
+        "y": 420,
+        "wires": [
+            [
+                "97c899f30bdc8aaf",
+                "8d77dd46ec04799e",
+                "6286716ab6d9a537"
+            ]
+        ]
+    },
+    {
+        "id": "a568dbb67b909561",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/CHAL_CHAL/sensor/umidade-solo",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 500,
+        "y": 600,
+        "wires": [
+            [
+                "fbda6172c6349b06"
+            ]
+        ]
+    },
+    {
+        "id": "fbda6172c6349b06",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 850,
+        "y": 600,
+        "wires": [
+            [
+                "4f383f0ea89618b4",
+                "2bdc5e2fdc792141",
+                "c14b26b6738cf970"
+            ]
+        ]
+    },
+    {
+        "id": "97c899f30bdc8aaf",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.valor",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1110,
+        "y": 460,
+        "wires": [
+            [
+                "6c2d5e4cf87652f5"
+            ]
+        ]
+    },
+    {
+        "id": "2bdc5e2fdc792141",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.valor",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1110,
+        "y": 680,
+        "wires": [
+            [
+                "0bb91d43e1479fdf"
+            ]
+        ]
+    },
+    {
+        "id": "f18fbadaed584e89",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/CHAL_CHAL/atuador/irrigacao",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 500,
+        "y": 780,
+        "wires": [
+            [
+                "77c090f66e663f91"
+            ]
+        ]
+    },
+    {
+        "id": "77c090f66e663f91",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 850,
+        "y": 780,
+        "wires": [
+            [
+                "2375d6c9fb8aa40e",
+                "364c924c8ba779bc"
+            ]
+        ]
+    },
+    {
+        "id": "99d4b9f50739512f",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/CHAL_CHAL/atuador/sombreamento",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 520,
+        "y": 940,
+        "wires": [
+            [
+                "fd8705d892e7454f"
+            ]
+        ]
+    },
+    {
+        "id": "fd8705d892e7454f",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 850,
+        "y": 940,
+        "wires": [
+            [
+                "a34aea08b555a546",
+                "f7c364a1a4a642af"
+            ]
+        ]
+    },
+    {
+        "id": "d238be53a5a6d625",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 1140,
+        "wires": [
+            [
+                "d0eb9fc4c025bcba"
+            ]
+        ]
+    },
+    {
+        "id": "d0eb9fc4c025bcba",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "function 1",
+        "func": "const URL_BASE = env.get(\"SUPABASE_URL\");\nconst CHAVE = env.get(\"SUPABASE_KEY\");\nif (!URL_BASE || !CHAVE) { node.error(\"Defina SUPABASE_URL e SUPABASE_KEY\"); return null; }\n\nconst partes = String(msg.topic || \"\").split(\"/\");   // unidavi / iot / t27 / equipe / especie / categoria / nome\nif (partes.length < 6) return null;\nconst equipe = partes[3], especie = partes[4], categoria = partes[5], nome = partes[6];\n\nfunction lePayload() {\n    if (typeof msg.payload === \"object\" && msg.payload !== null && !Buffer.isBuffer(msg.payload)) return msg.payload;\n    try { return JSON.parse(String(msg.payload)); } catch (e) { return null; }\n}\n\nlet tabela, linha;\nif (categoria === \"sensor\" && partes.length === 7) {\n    const p = lePayload();\n    if (!p) return null;\n    const valor = Number(p.valor);\n    if (p.valor === null || typeof p.valor === \"boolean\" || !isFinite(valor)) return null;   // valor inválido: ignora\n    tabela = \"leituras\";\n    linha = { equipe, especie, sensor: nome, valor, unidade: String(p.unidade === undefined ? \"\" : p.unidade) };\n\n} else if (categoria === \"atuador\" && partes.length === 7) {\n    const p = lePayload();\n    if (!p || (p.estado !== \"ligado\" && p.estado !== \"desligado\")) return null;\n    const ligado = p.estado === \"ligado\";\n    const chave = \"ult_atuador_\" + equipe + \"_\" + especie + \"_\" + nome;\n    if (flow.get(chave) === ligado) return null;       // só grava quando o estado muda\n    flow.set(chave, ligado);\n    tabela = \"estados_atuadores\";\n    linha = { equipe, especie, atuador: nome, ligado };\n\n} else if (categoria === \"status\" && partes.length === 6) {\n    const status = String(msg.payload).trim();\n    if (status !== \"online\" && status !== \"offline\") return null;\n    const chave = \"ult_status_\" + equipe + \"_\" + especie;\n    if (flow.get(chave) === status) return null;       // só grava quando muda\n    flow.set(chave, status);\n    tabela = \"status_placa\";\n    linha = { equipe, especie, status };\n\n} else {\n    return null;                                       // qualquer outro tópico é ignorado\n}\n\nmsg.method = \"POST\";\nmsg.url = URL_BASE + \"/rest/v1/\" + tabela;\nmsg.headers = {\n    \"apikey\": CHAVE,\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"return=minimal\"                         // obrigatório: a chave pública não lê o que insere\n};\nmsg.payload = linha;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 1140,
+        "wires": [
+            [
+                "25d3053c27f3f6ea"
+            ]
+        ]
+    },
+    {
+        "id": "25d3053c27f3f6ea",
+        "type": "http request",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 960,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "257574d57690bba4",
+        "type": "catch",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 1120,
+        "y": 1240,
+        "wires": [
+            [
+                "99162eccf4efcc06"
+            ]
+        ]
+    },
+    {
+        "id": "99162eccf4efcc06",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1360,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "2375d6c9fb8aa40e",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "b3bc55964f0a6346",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Bomba (Irrigação)",
+        "format": "{{msg.payload.estado == 'ligado' ? 'ON' : 'OFF'}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1110,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "a34aea08b555a546",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "b3bc55964f0a6346",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Servo (Sombreamento)",
+        "format": "{{msg.payload.estado == 'ligado' ? 'ON' : 'OFF'}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1130,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "4f383f0ea89618b4",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "297692dcbdcef6f8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Umidade do Solo",
+        "label": "units",
+        "format": "{{msg.payload.valor}}%",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1110,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "6c2d5e4cf87652f5",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "af7b4c55ff572015",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Histórico de Luminosidade",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1400,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0bb91d43e1479fdf",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "af7b4c55ff572015",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Histórico de Umidade",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1380,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8d77dd46ec04799e",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/chal-chal/sensor/luminosidade",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 1230,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "c14b26b6738cf970",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/chal-chal/sensor/umidade-solo",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 1170,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "364c924c8ba779bc",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/chal-chal/atuador/irrigacao",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 1200,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "f7c364a1a4a642af",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/chal-chal/atuador/sombreamento",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 1220,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "da9979e7241603a3",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/GRANDIUVA/sensor/luminosidade",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1840,
+        "y": 340,
+        "wires": [
+            [
+                "f3d0ee24bc9bb056"
+            ]
+        ]
+    },
+    {
+        "id": "f3d0ee24bc9bb056",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 2180,
+        "y": 460,
+        "wires": [
+            [
+                "e178c9a87e63a817",
+                "e3696cf64e35f1af",
+                "cdee6bb84a495bdb"
+            ]
+        ]
+    },
+    {
+        "id": "e3696cf64e35f1af",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.valor",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 2440,
+        "y": 500,
+        "wires": [
+            [
+                "6eb542a1eef158d5"
+            ]
+        ]
+    },
+    {
+        "id": "e178c9a87e63a817",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "076444d419fe25d1",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Luminosidade",
+        "label": "units",
+        "format": "{{msg.payload.valor}}%",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 2430,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "6eb542a1eef158d5",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "c8c043b4e9398c76",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Histórico de Luminosidade",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 2730,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cdee6bb84a495bdb",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/grandiuva/sensor/luminosidade",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 2570,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "bce2ea0cde134119",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/GRANDIUVA/sensor/umidade-solo",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1820,
+        "y": 600,
+        "wires": [
+            [
+                "f292255aad655813"
+            ]
+        ]
+    },
+    {
+        "id": "f292255aad655813",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 2170,
+        "y": 600,
+        "wires": [
+            [
+                "439e31d4030e8c27",
+                "2beb0caa19b40276",
+                "cab40ce948226964"
+            ]
+        ]
+    },
+    {
+        "id": "2beb0caa19b40276",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.valor",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 2430,
+        "y": 680,
+        "wires": [
+            [
+                "5b1aed69b64aee64"
+            ]
+        ]
+    },
+    {
+        "id": "dddf8a482885d19e",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/GRANDIUVA/atuador/irrigacao",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1820,
+        "y": 780,
+        "wires": [
+            [
+                "bbc6e1ab4e9c1583"
+            ]
+        ]
+    },
+    {
+        "id": "bbc6e1ab4e9c1583",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 2170,
+        "y": 780,
+        "wires": [
+            [
+                "7ce1816a328e019a",
+                "c2f6af91d666efe5"
+            ]
+        ]
+    },
+    {
+        "id": "871a99848ac4e1db",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1030688_1031186/GRANDIUVA/atuador/sombreamento",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1de0440cce487ab9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1840,
+        "y": 940,
+        "wires": [
+            [
+                "87a86f0b93e6c8f3"
+            ]
+        ]
+    },
+    {
+        "id": "87a86f0b93e6c8f3",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 2170,
+        "y": 940,
+        "wires": [
+            [
+                "5ca6fe3deaeafbd3",
+                "65fb023d933e1036"
+            ]
+        ]
+    },
+    {
+        "id": "7ce1816a328e019a",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "870412a697d18c57",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Bomba (Irrigação)",
+        "format": "{{msg.payload.estado == 'ligado' ? 'ON' : 'OFF'}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2430,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "5ca6fe3deaeafbd3",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "870412a697d18c57",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Servo (Sombreamento)",
+        "format": "{{msg.payload.estado == 'ligado' ? 'ON' : 'OFF'}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2450,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "439e31d4030e8c27",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "076444d419fe25d1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Umidade do Solo",
+        "label": "units",
+        "format": "{{msg.payload.valor}}%",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 2430,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "5b1aed69b64aee64",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "c8c043b4e9398c76",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Histórico de Umidade",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 2700,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cab40ce948226964",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/grandiuva/sensor/umidade-solo",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 2500,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "c2f6af91d666efe5",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/grandiuva/atuador/irrigacao",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 2520,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "65fb023d933e1036",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "unidavi/iot/t27/1031186_1030688/grandiuva/atuador/sombreamento",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6440ce0d09fbf0e7",
+        "x": 2540,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "6286716ab6d9a537",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "297692dcbdcef6f8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Luminosidade",
+        "label": "units",
+        "format": "{{msg.payload.valor}}%",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1100,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "1de0440cce487ab9",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b3bc55964f0a6346",
+        "type": "ui_group",
+        "name": "Situação",
+        "tab": "0781ad6a151d6168",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "297692dcbdcef6f8",
+        "type": "ui_group",
+        "name": "Sensor",
+        "tab": "0781ad6a151d6168",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "af7b4c55ff572015",
+        "type": "ui_group",
+        "name": "Historico",
+        "tab": "0781ad6a151d6168",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6440ce0d09fbf0e7",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "a8bb7dc1940348a7939da47ef2447f98.s1.eu.hivemq.cloud",
+        "port": "8883",
+        "tls": "c9f66f647bb3803b",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "076444d419fe25d1",
+        "type": "ui_group",
+        "name": "Sensor",
+        "tab": "8a18801a588e58f1",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c8c043b4e9398c76",
+        "type": "ui_group",
+        "name": "Historico",
+        "tab": "8a18801a588e58f1",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "870412a697d18c57",
+        "type": "ui_group",
+        "name": "Situação",
+        "tab": "8a18801a588e58f1",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0781ad6a151d6168",
+        "type": "ui_tab",
+        "name": "Chal Chal",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c9f66f647bb3803b",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "8a18801a588e58f1",
+        "type": "ui_tab",
+        "name": "Grandiuva",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ea2c10f5769f8dde",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
